@@ -1,15 +1,16 @@
 import { test, expect } from '@playwright/test';
 import LoginPage from '../pages/LoginPage';
 import HomePage from '../pages/HomePage';
+import { users } from '../testdata/users';
+import CartPage from '../pages/CartPage';
+import CheckOut from '../pages/CheckOut';
+import Overview from '../pages/Overview';
+import Completed from '../pages/Completed';  
+import { userInformation } from '../testdata/userInformation';
 
-test('User can add product to', async ({ page }) => {
-    const loginPage = new LoginPage(page);
+test('User can add product to cart', async ({ page }) => {
     const homePage = new HomePage(page);
-
-    await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
-
-    await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
-
-   // await homePage.signOut();
+    await homePage.addToCart();
+    await homePage.clickCartIcon();
+    await expect(page).toHaveURL('https://www.saucedemo.com/cart.html');
 });

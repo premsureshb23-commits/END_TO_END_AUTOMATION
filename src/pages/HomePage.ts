@@ -1,5 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { HomeLocators } from '../locators/HomeLocators';
+import { HomeLocators } from '../locators/HomeLocators2';
 import UIActions from '../utils/UIActions';
 
 export default class HomePage {

@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import UIActions from '../utils/UIActions';
-import { LoginLocators } from '../locators/LoginLocators';
+import { LoginLocators } from '../locators/LoginLocators1';
 
 export default class LoginPage {
     readonly username: Locator;
